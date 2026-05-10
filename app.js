@@ -20,7 +20,7 @@ require("./config/db");
 
 // use the imported routers
 app.use("/api/v1", authRouter);
-app.use("/api/v1", userRouter);
+app.use("/api/v1/user", userRouter);
 
 // export the app for use in other modules
 module.exports = app;

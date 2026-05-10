@@ -20,8 +20,8 @@ const userValidationRules = () => {
 
         body('role')
         .notEmpty().withMessage('Role is required')
-        .isIn(['admin', 'dealer_manager', 'hub_manager'])
-        .withMessage('Role must be one of admin, dealer_manager, hub_manager')
+        .isIn(["superadmin", "admin", "dp_manager", "outlet_manager", "staff"])
+        .withMessage('Role must be one of superadmin, admin, dp_manager, outlet_manager, staff')
     ];
 };
 

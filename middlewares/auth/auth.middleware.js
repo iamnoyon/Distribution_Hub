@@ -9,7 +9,7 @@ const checkAuth = (req, res, next) => {
       return res.status(401).json({
         success: false,
         status_code: 401,
-        message: "Token missing from authorization header or cookie",
+        message: "401 Unauthorized: No token provided",
       });
     }
     // verify the token
@@ -18,7 +18,7 @@ const checkAuth = (req, res, next) => {
       return res.status(401).json({
         success: false,
         status_code: 401,
-        message: "Invalid token",
+        message: "401 Unauthorized: Invalid token",
       });
     }
     // attach the decoded user information to the request object
@@ -42,7 +42,7 @@ const authorization = (roles) => {
           success: false,
           status_code: 403,
           message:
-            "Forbidden: You do not have permission to access this resource",
+            "403 Forbidden: You do not have permission to access this resource",
         });
       } else {
         next();

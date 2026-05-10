@@ -23,6 +23,7 @@ const createUser = async (req, res) => {
       phone: phone,
       password: hashPassword(password),
       role: role,
+      status: req.user.role === "superadmin" ? "1" : "3",
       createdBy: req.user.id,
     });
     await newUser.save();
@@ -100,7 +101,7 @@ const loginUser = async (req, res) => {
 const getUserDetails = async (req, res) => {
   try {
     const userEmail = req.user.email;
-    const user = await User.findOne({email: userEmail}).select("-password");
+    const user = await User.findOne({ email: userEmail }).select("-password");
 
     if (!user) {
       return res.status(404).json({
@@ -125,9 +126,58 @@ const getUserDetails = async (req, res) => {
   }
 };
 
+// logout user
+const logoutUser = (req, res) => {
+  const token = "token";
+  try {
+    res.cookie("token", token, {
+      httpOnly: true,
+      secure: false,
+      sameSite: "lax",
+      path: "/",
+    });
+    return res.status(200).json({
+      success: true,
+      status_code: 200,
+      message: "User logged out successfully",
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      status_code: 500,
+      message: "Error logging out user",
+      error: error.message,
+    });
+  }
+};
+
+// get user dropdown data
+const getUserDropdown = async (req, res) => {
+  try {
+    const users = await User.find({
+      status: "1",
+      role: { $nin: ["admin", "superadmin"] },
+    }).select("id name");
+    return res.status(200).json({
+      success: true,
+      status_code: 200,
+      data: users,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      status_code: 500,
+      message: "Error retrieving user dropdown data",
+      error: error.message,
+    });
+  }
+};
+
 // export the controller functions
 module.exports = {
   createUser,
   loginUser,
   getUserDetails,
+  logoutUser,
+  getUserDropdown,
 };
